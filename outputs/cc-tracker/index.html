@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Splitwise-ish - Credit card tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Splitwise-ish home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M8 11.5A4.5 4.5 0 0 1 12.5 7h7A4.5 4.5 0 0 1 24 11.5v9a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 8 20.5v-9Z"/><path d="M12 7V5m8 2V5M8 13h16" class="brand-line"/></svg>
+        </span>
+        <span>Splitwise-ish</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-view="transactions">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></svg>
+          Transactions
+          <span class="nav-count" id="navCount">0</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+          Past months
+        </button>
+        <button class="nav-item" data-view="cards">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M7 15h3"/></svg>
+          Cards & plans
+        </button>
+        <button class="nav-item" data-view="bills">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          Bills tracker
+          <span class="nav-count" id="billNavCount">0</span>
+        </button>
+        <button class="nav-item" data-view="groups">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M15 15.5a4 4 0 0 1 6 3.5v1"/></svg>
+          Group tabs
+          <span class="nav-count" id="groupNavCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="settingsButton">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+          Settings
+        </button>
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><strong>Private by default</strong><span>Your data stays in this browser.</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="month-control">
+          <button class="icon-button" id="prevMonth" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="month-label" id="monthLabel">June 2026</button>
+          <button class="icon-button" id="nextMonth" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-secondary" id="exportButton">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
+            Export
+          </button>
+          <button class="button button-primary" id="importButton">
+            <svg viewBox="0 0 24 24"><path d="M12 21V9m0 0 4 4m-4-4-4 4"/><path d="M5 7V4h14v3"/></svg>
+            Import statement
+          </button>
+        </div>
+      </header>
+
+      <section class="page" id="dashboardView">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Statement overview</p>
+            <h1>Here’s where things stand.</h1>
+            <p class="subtitle" id="overviewSubtitle">Review statements closing this month and settle up when you’re ready.</p>
+          </div>
+          <button class="text-button" id="addTransactionButton">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Add transaction
+          </button>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card accent summary-card-link" id="partnerOwesCard" role="button" tabindex="0" aria-label="Show transactions included in partner balance">
+            <div class="card-label"><span class="dot dot-coral"></span><span id="partnerOwesLabel">Mia owes you</span></div>
+            <div class="summary-amount" id="partnerOwes">$0.00</div>
+            <div class="card-foot">
+              <span id="sharedCount">0 shared purchases</span>
+              <button class="small-link" id="recordPaymentButton">Record payment</button>
+            </div>
+          </article>
+          <article class="summary-card">
+            <div class="card-label"><span class="dot dot-navy"></span>Your spending</div>
+            <div class="summary-amount" id="yourSpending">$0.00</div>
+            <div class="card-foot"><span id="yourCount">0 purchases</span><span id="yourPercent">0% of card</span></div>
+          </article>
+          <article class="summary-card">
+            <div class="card-label"><span class="dot dot-sand"></span>Total card activity</div>
+            <div class="summary-amount" id="cardTotal">$0.00</div>
+            <div class="card-foot"><span id="totalCount">0 transactions</span><span id="paymentTotal">$0 paid</span></div>
+          </article>
+        </div>
+
+        <section class="reminder-panel">
+          <div class="section-mini-heading">
+            <div><h2>Due soon</h2><p>Statements and payment tasks that need attention.</p></div>
+          </div>
+          <div class="reminder-list" id="reminderList"></div>
+        </section>
+
+        <section class="card-stack-section">
+          <div class="section-mini-heading">
+            <div><h2>Your cards</h2><p>BPI first, with one installment card kept in view.</p></div>
+            <span class="due-badge">BPI due every 12th</span>
+          </div>
+          <div class="card-stack" id="cardStack"></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel transactions-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Recent transactions</h2>
+                <p>Choose who each purchase belongs to.</p>
+              </div>
+              <button class="small-link" data-view-link="transactions">View all</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Transaction</th><th>Split</th><th class="align-right">Amount</th></tr></thead>
+                <tbody id="recentTransactions"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="recentEmpty" hidden>
+              <span class="empty-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h4"/></svg></span>
+              <h3>No transactions yet</h3>
+              <p>Import a statement or add your first purchase.</p>
+            </div>
+          </section>
+
+          <aside class="panel settle-panel">
+            <div class="panel-heading">
+              <div><h2>Settle up</h2><p>A simple running balance.</p></div>
+              <span class="status-pill" id="settleStatus">Open</span>
+            </div>
+            <div class="settle-visual">
+              <div class="avatar avatar-you" id="yourAvatar">K</div>
+              <div class="settle-line"><span></span><div class="money-chip" id="settleChip">$0</div><span></span></div>
+              <div class="avatar avatar-partner" id="partnerAvatar">M</div>
+            </div>
+            <div class="settle-names"><span id="yourNameSettle">You</span><span id="partnerNameSettle">Mia</span></div>
+            <p class="settle-copy" id="settleCopy">You’re all settled up for this month.</p>
+            <button class="button button-dark full-width" id="settleButton">Record a payment</button>
+            <button class="ghost-button full-width" id="copySummaryButton">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy invoice image
+            </button>
+            <button class="ghost-button full-width" id="openBreakdownButton">
+              <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+              View breakdown
+            </button>
+            <button class="ghost-button full-width" id="saveBreakdownPdfButton">
+              <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 16h6M9 12h6"/></svg>
+              Save PDF breakdown
+            </button>
+          </aside>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M8.5 14.5A7 7 0 1 1 15.5 14.5C14.5 15.4 14 16 14 18h-4c0-2-.5-2.6-1.5-3.5Z"/></svg></div>
+          <div><strong>Make statement day a two-minute ritual.</strong><span>Import the CSV, scan the “Unsorted” items together, then export a clean copy for your budgeting app.</span></div>
+          <button class="tip-close" aria-label="Dismiss tip">×</button>
+        </div>
+      </section>
+
+      <section class="page breakdown-page" id="breakdownView" hidden>
+        <div class="page-heading compact-heading no-print">
+          <div>
+            <p class="eyebrow">Elaine statement pack</p>
+            <h1 id="breakdownTitle">Breakdown</h1>
+            <p class="subtitle">Printable card-by-card details for what Elaine owes.</p>
+          </div>
+          <div class="statement-pane-actions">
+            <button class="button button-secondary" id="breakdownBackButton">Back</button>
+            <button class="button button-primary" id="printBreakdownButton">Print / Save PDF</button>
+          </div>
+        </div>
+        <section class="print-sheet" id="breakdownSheet"></section>
+      </section>
+      <section class="page" id="transactionsView" hidden>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">Monthly ledger</p><h1>Transactions</h1><p class="subtitle">Assign, split, and search every item on the statement.</p></div>
+          <button class="text-button" id="addTransactionButton2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add transaction</button>
+        </div>
+        <section class="panel ledger-panel">
+          <div class="ledger-toolbar">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="searchInput" type="search" placeholder="Search transactions">
+            </label>
+            <div class="filter-group" id="filterGroup">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="statement-month">This statement month</button>
+              <button class="filter-chip" data-filter="unbilled">Unbilled</button>
+              <button class="filter-chip" data-filter="unsorted">Unsorted</button>
+              <button class="filter-chip" data-filter="shared">Shared</button>
+              <button class="filter-chip" data-filter="group">Group</button>
+              <button class="filter-chip" data-filter="partner" id="partnerFilter">Mia’s</button>
+              <button class="filter-chip" data-filter="mine">Mine</button>
+            </div>
+          </div>
+          <div class="table-wrap ledger-table-wrap">
+              <table class="ledger-table">
+              <thead><tr><th>Date</th><th>Description</th><th>Card</th><th>Split</th><th class="align-right">Amount</th><th></th></tr></thead>
+              <tbody id="allTransactions"></tbody>
+            </table>
+          </div>
+          <div class="ledger-footer"><span id="ledgerResultCount">0 transactions</span><strong id="ledgerTotal">$0.00</strong></div>
+        </section>
+      </section>
+
+      <section class="page" id="historyView" hidden>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">Archive</p><h1>Past months</h1><p class="subtitle">A simple view of previous statement periods.</p></div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <section class="page" id="cardsView" hidden>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">Wallet setup</p><h1>Cards & installments</h1><p class="subtitle">Keep statement dates, due dates, splits, and monthly plans in one place.</p></div>
+          <button class="text-button" id="addCardButton"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add card</button>
+        </div>
+        <section class="management-section">
+          <div class="section-mini-heading"><div><h2>Credit accounts</h2><p>Shared limits and billing dates live here once for every linked card.</p></div></div>
+          <div class="account-grid" id="accountGrid"></div>
+        </section>
+        <section class="management-section">
+          <div class="section-mini-heading"><div><h2>Your cards</h2><p>Every card supports the same flexible split controls.</p></div></div>
+          <div class="managed-card-grid" id="managedCardGrid"></div>
+        </section>
+        <section class="management-section">
+          <div class="section-mini-heading">
+            <div><h2>Installment plans</h2><p>Monthly charges are automatically included in each month’s totals.</p></div>
+            <button class="small-link" id="addInstallmentButton">+ Add installment</button>
+          </div>
+          <div class="installment-list" id="installmentList"></div>
+        </section>
+      </section>
+
+      <section class="page" id="billsView" hidden>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">Bills tracker</p><h1>Keep bills on your radar.</h1><p class="subtitle">Standalone reminders for utilities, subscriptions, rent, and anything not tied to card transactions.</p></div>
+          <button class="text-button" id="addBillButton"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add bill</button>
+        </div>
+        <div class="bill-summary-grid">
+          <article class="summary-card accent"><div class="card-label"><span class="dot dot-coral"></span>Due this month</div><div class="summary-amount" id="billDueTotal">₱0.00</div><div class="card-foot"><span id="billOpenCount">0 open bills</span><span id="billOverdueCount">0 overdue</span></div></article>
+          <article class="summary-card"><div class="card-label"><span class="dot dot-navy"></span>Paid</div><div class="summary-amount" id="billPaidTotal">₱0.00</div><div class="card-foot"><span id="billPaidCount">0 paid</span><span id="billMonthLabel">This month</span></div></article>
+          <article class="summary-card"><div class="card-label"><span class="dot dot-sand"></span>Total scheduled</div><div class="summary-amount" id="billScheduledTotal">₱0.00</div><div class="card-foot"><span id="billScheduledCount">0 bills</span><span>Not synced to transactions</span></div></article>
+        </div>
+        <section class="bill-board" id="billList"></section>
+      </section>
+      <section class="page" id="groupsView" hidden>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">Friend reimbursements</p><h1>Group tabs</h1><p class="subtitle">Track who owes you without mixing it into your GF settlement.</p></div>
+        </div>
+        <div class="group-summary-grid">
+          <article class="summary-card accent"><div class="card-label"><span class="dot dot-coral"></span>Friends owe you</div><div class="summary-amount" id="friendsOweTotal">₱0.00</div><div class="card-foot"><span id="openFriendCount">0 open balances</span><span id="groupExpenseCount">0 group expenses</span></div></article>
+          <article class="summary-card"><div class="card-label"><span class="dot dot-navy"></span>Collected</div><div class="summary-amount" id="friendsPaidTotal">₱0.00</div><div class="card-foot"><span>Across all group tabs</span><span id="friendShareTotal">₱0 total shares</span></div></article>
+        </div>
+        <div class="receivable-list" id="receivableList"></div>
+      </section>
+
+      <section class="page" id="statementView" hidden>
+        <div class="statement-hero">
+          <button class="statement-back" id="statementBackButton" type="button"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>All cards</button>
+          <div class="statement-card-heading">
+            <img id="statementCardLogo" class="bank-logo" src="assets/generic-bank.svg" alt="">
+            <div><p class="eyebrow" id="statementBankName">Bank</p><h1 id="statementCardName">Card statement</h1><p class="subtitle" id="statementCardMeta"></p></div>
+          </div>
+        </div>
+        <div class="statement-tabs">
+          <button class="statement-tab active" data-statement-tab="current">Current statement</button>
+          <button class="statement-tab" data-statement-tab="unbilled">Unbilled <span id="unbilledCount">0</span></button>
+          <button class="statement-tab" data-statement-tab="history">Previous statements</button>
+        </div>
+        <div id="currentStatementPane">
+          <div class="statement-pane-heading">
+            <div><h2>Edit statement</h2><p>Add, edit, or delete transactions directly inside this statement.</p></div>
+            <div class="statement-pane-actions"><button class="button button-secondary" id="importStatementTransactionsButton">Import to statement</button><button class="button button-primary" id="addStatementTransactionButton">Add transaction to statement</button></div>
+          </div>
+          <div class="statement-cycle-bar">
+            <button class="icon-button" id="prevStatement" aria-label="Previous statement"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <div><strong id="statementCycleLabel">Statement</strong><span id="statementCycleRange">Cycle dates</span></div>
+            <button class="icon-button" id="nextStatement" aria-label="Next statement"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="statement-summary-grid">
+            <article class="summary-card"><div class="card-label">Statement balance</div><div class="summary-amount" id="statementBalance">₱0.00</div><div class="card-foot"><span id="statementTransactionCount">0 transactions</span><span id="statementDueLabel">Due date</span></div></article>
+            <article class="summary-card accent"><div class="card-label"><span id="statementPartnerLabel">GF share</span></div><div class="summary-amount" id="statementPartnerShare">₱0.00</div><div class="card-foot"><span>Your settlement amount</span><span id="statementFriendShare">₱0 friends</span></div></article>
+            <article class="summary-card"><div class="card-label">Your share</div><div class="summary-amount" id="statementMineShare">₱0.00</div><div class="card-foot"><span>Excludes reimbursements</span><span id="statementStatus">Open</span></div></article>
+          </div>
+          <section class="statement-task-panel">
+            <div class="statement-task-copy"><h2>Statement checklist</h2><p id="statementTaskHint">Keep this statement moving until the card is paid.</p></div>
+            <div class="statement-tasks" id="statementTasks"></div>
+          </section>
+          <section class="panel ledger-panel"><div class="table-wrap"><table class="ledger-table"><thead><tr><th>Date</th><th>Description</th><th>Split</th><th class="align-right">Amount</th><th></th></tr></thead><tbody id="statementTransactions"></tbody></table></div></section>
+        </div>
+        <div id="unbilledStatementPane" hidden>
+          <div class="statement-pane-heading"><div><h2>Unbilled transactions</h2><p>Charges not assigned to a closed statement yet.</p></div><div class="statement-pane-actions"><button class="button button-secondary" id="assignUnbilledButton">Add all to current statement</button><button class="button button-primary" id="importUnbilledButton">Import unbilled</button></div></div>
+          <section class="panel ledger-panel"><div class="table-wrap"><table class="ledger-table"><thead><tr><th>Date</th><th>Description</th><th>Split</th><th class="align-right">Amount</th><th></th></tr></thead><tbody id="unbilledTransactions"></tbody></table></div></section>
+        </div>
+        <div id="statementHistoryPane" hidden>
+          <div class="statement-pane-heading"><div><h2>Previous statements</h2><p>Open any closed cycle exactly as issued by the bank.</p></div></div>
+          <div class="statement-history-list" id="statementHistoryList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="billModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Bill reminder</p>
+      <h2 id="billModalTitle">Add bill</h2>
+      <form id="billForm">
+        <input id="billEditId" type="hidden">
+        <label><span>Bill logo</span>
+          <span class="image-upload-row">
+            <img id="billLogoPreview" class="image-upload-preview" src="assets/generic-bank.svg" alt="Bill logo preview">
+            <span class="image-upload-copy"><strong>Attach a logo</strong><small>PNG, JPG, or WebP. Stored only in this browser.</small></span>
+            <input id="billLogoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button class="button button-secondary compact-button" id="chooseBillLogoButton" type="button">Choose</button>
+            <button class="remove-image-button" id="removeBillLogoButton" type="button" hidden>Remove</button>
+          </span>
+        </label>
+        <label><span>Bill name</span><input id="billName" type="text" placeholder="e.g. Meralco, Internet, Rent" required></label>
+        <div class="form-grid">
+          <label><span>Category</span><select id="billCategory"><option>Utilities</option><option>Rent</option><option>Internet</option><option>Phone</option><option>Insurance</option><option>Subscription</option><option>Loan</option><option>Other</option></select></label>
+          <label><span>Frequency</span><select id="billFrequency"><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></label>
+        </div>
+        <div class="form-grid">
+          <label><span>Due day</span><input id="billDueDay" type="number" min="1" max="31" placeholder="e.g. 15" required></label>
+          <label><span>Start month</span><input id="billStartMonth" type="month" required></label>
+        </div>
+        <label><span>Expected amount</span><div class="money-input"><b class="split-currency">₱</b><input id="billAmount" type="number" min="0" step="0.01" placeholder="0.00" required></div></label>
+        <label><span>Note <small>(optional)</small></span><input id="billNote" type="text" maxlength="160" placeholder="Account number, payment channel, reminder note"></label>
+        <button class="button button-primary full-width" type="submit">Save bill</button>
+        <button class="danger-button full-width" id="deleteBillButton" type="button" hidden>Delete bill</button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="importModal" hidden>
+    <section class="modal modal-large" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Bring in a statement</p>
+      <h2 id="importTitle">Import transactions</h2>
+      <p class="modal-subtitle">Upload a CSV, paste a table, or paste copied text from a PDF statement.</p>
+      <div class="import-target-fields">
+        <label class="import-card-field"><span>Which card is this for?</span><select id="importCard"></select></label>
+        <div class="form-grid import-statement-fields">
+          <label><span>Import as</span><select id="importStatementType"><option value="statement">Closed statement</option><option value="unbilled">Unbilled transactions</option></select></label>
+          <label id="importStatementDateField"><span>Statement date</span><input id="importStatementDate" type="date"></label>
+        </div>
+        <p class="field-help" id="importCyclePreview">Transactions stay attached to this statement even when their purchase dates cross calendar months.</p>
+      </div>
+      <div class="import-tabs">
+        <button class="import-tab active" data-import-tab="file">Upload CSV</button>
+        <button class="import-tab" data-import-tab="paste">Paste table</button>
+        <button class="import-tab" data-import-tab="text">Paste statement text</button>
+      </div>
+      <div id="fileImportPane">
+        <label class="dropzone" id="dropzone">
+          <input id="fileInput" type="file" accept=".csv,text/csv" hidden>
+          <span class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
+          <strong>Drop your CSV here</strong>
+          <span>or click to choose a file</span>
+          <small>We’ll look for date, description, amount, and category columns.</small>
+        </label>
+      </div>
+      <div id="pasteImportPane" hidden>
+        <label class="field-label" for="pasteInput">Paste rows from your statement</label>
+        <textarea id="pasteInput" rows="9" placeholder="06/04/2026    WHOLE FOODS MARKET    82.47&#10;06/05/2026    SPOTIFY    12.99"></textarea>
+        <p class="field-help">Tabs, commas, or several spaces between columns all work.</p>
+        <button class="button button-primary full-width" id="parsePasteButton">Import pasted rows</button>
+      </div>
+      <div id="textImportPane" hidden>
+        <label class="field-label" for="statementTextInput">Paste copied statement text</label>
+        <textarea id="statementTextInput" rows="11" placeholder="Jun 03  UNIQLO 0% CEBU AIR IN 03GV603/03  2,722.40&#10;May 25  CASH PAYMENT  -6,280.90"></textarea>
+        <p class="field-help">Best for copied PDF text. We use the first date, last amount, and everything between as the description.</p>
+        <button class="button button-primary full-width" id="parseStatementTextButton">Import statement text</button>
+      </div>
+      <p class="privacy-inline"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Your statement is processed only in this browser.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="transactionModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="transactionTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Quick entry</p>
+      <h2 id="transactionTitle">Add a transaction</h2>
+      <form id="transactionForm">
+        <input id="txEditId" type="hidden">
+        <div class="form-grid">
+          <label><span>Date</span><input id="txDate" type="date" required></label>
+          <label><span>Amount</span><div class="money-input"><b id="currencyPrefix">$</b><input id="txAmount" type="number" step="0.01" placeholder="0.00" required></div></label>
+        </div>
+        <label><span>Description</span><input id="txDescription" type="text" placeholder="e.g. Sunday groceries" required></label>
+        <label><span>Note <small>(optional)</small></span><input id="txNote" type="text" maxlength="180" placeholder="e.g. John’s birthday dinner or receipt details"></label>
+        <label><span>Category</span>
+          <select id="txCategory"><option>Dining</option><option>Groceries</option><option>Home</option><option>Shopping</option><option>Transport</option><option>Subscriptions</option><option>Installment</option><option>Travel</option><option>Other</option></select>
+        </label>
+        <div class="form-grid">
+          <label><span>Card used</span><select id="txCard"></select></label>
+          <label><span>GF’s share</span>
+            <select id="txShare"><option value="">Decide later</option><option value="0">0% — Mine</option><option value="25">25%</option><option value="50">50% — Even split</option><option value="75">75%</option><option value="100">100% — Hers</option><option value="custom">Custom percentage</option></select>
+          </label>
+        </div>
+        <label id="customShareField" hidden><span>Custom GF share (%)</span><input id="txCustomShare" type="number" min="0" max="100" step="1" placeholder="e.g. 35"></label>
+        <button class="button button-primary full-width" id="transactionSubmitButton" type="submit">Add transaction</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="paymentModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Settle up</p>
+      <h2 id="paymentTitle">Record a payment</h2>
+      <p class="modal-subtitle" id="paymentHint">Add a payment toward this month’s balance.</p>
+      <form id="paymentForm">
+        <label><span>Amount received</span><div class="money-input"><b id="paymentCurrencyPrefix">$</b><input id="paymentAmount" type="number" min="0" step="0.01" required></div></label>
+        <label><span>Date</span><input id="paymentDate" type="date" required></label>
+        <button class="button button-primary full-width" type="submit">Save payment</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="splitModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="splitTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Custom split</p>
+      <h2 id="splitTitle">Split this transaction</h2>
+      <p class="modal-subtitle" id="splitDescription">Enter either amount and the other side will be calculated automatically.</p>
+      <div class="split-total">
+        <span>Transaction total</span>
+        <strong id="splitTotalAmount">₱0.00</strong>
+      </div>
+      <form id="splitForm">
+        <input id="splitTransactionId" type="hidden">
+        <input id="splitInstallmentId" type="hidden">
+        <div class="split-amount-grid">
+          <label><span id="splitMineLabel">Mine</span><div class="money-input"><b class="split-currency">₱</b><input id="splitMineAmount" type="number" min="0" step="0.01" placeholder="0.00" required></div></label>
+          <label><span id="splitPartnerLabel">GF</span><div class="money-input"><b class="split-currency">₱</b><input id="splitPartnerAmount" type="number" min="0" step="0.01" placeholder="0.00" required></div></label>
+        </div>
+        <div class="split-check"><span>Combined</span><strong id="splitCombinedAmount">₱0.00</strong></div>
+        <button class="button button-primary full-width" type="submit">Save custom split</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="groupSplitModal" hidden>
+    <section class="modal modal-large" role="dialog" aria-modal="true" aria-labelledby="groupSplitTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Group expense</p>
+      <h2 id="groupSplitTitle">Split with friends</h2>
+      <p class="modal-subtitle" id="groupSplitDescription">Add everyone included in this charge.</p>
+      <div class="split-total"><span>Transaction total</span><strong id="groupSplitTotal">₱0.00</strong></div>
+      <form id="groupSplitForm">
+        <input id="groupTransactionId" type="hidden">
+        <div class="group-split-toolbar">
+          <div class="import-tabs group-method-tabs">
+            <button class="import-tab active" data-group-method="equal" type="button">Split equally</button>
+            <button class="import-tab" data-group-method="exact" type="button">Exact amounts</button>
+          </div>
+          <button class="small-link" id="addFriendRowButton" type="button">+ Add friend</button>
+        </div>
+        <div class="participant-list" id="participantList"></div>
+        <datalist id="friendSuggestions"></datalist>
+        <div class="split-check"><span>Allocated</span><strong id="groupAllocatedTotal">₱0.00</strong></div>
+        <button class="button button-primary full-width" type="submit">Save group split</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="friendPaymentModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="friendPaymentTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Friend payment</p>
+      <h2 id="friendPaymentTitle">Record payment</h2>
+      <p class="modal-subtitle" id="friendPaymentDescription"></p>
+      <form id="friendPaymentForm">
+        <input id="friendPaymentTransactionId" type="hidden">
+        <input id="friendPaymentParticipantId" type="hidden">
+        <label><span>Amount received</span><div class="money-input"><b class="split-currency">₱</b><input id="friendPaymentAmount" type="number" min="0" step="0.01" required></div></label>
+        <button class="button button-primary full-width" type="submit">Save payment</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Make it yours</p>
+      <h2 id="settingsTitle">Settings</h2>
+      <form id="settingsForm">
+        <div class="form-grid">
+          <label><span>Your name</span><input id="yourNameInput" type="text" required></label>
+          <label><span>Partner’s name</span><input id="partnerNameInput" type="text" required></label>
+        </div>
+        <label><span>Currency</span>
+          <select id="currencyInput"><option value="USD">USD - US dollar</option><option value="PHP">PHP - Philippine peso</option><option value="EUR">EUR - Euro</option><option value="GBP">GBP - British pound</option><option value="CAD">CAD - Canadian dollar</option><option value="AUD">AUD - Australian dollar</option></select>
+        </label>
+        <div class="settings-note">
+          <strong>BPI setup</strong>
+          <span>Gold Mastercard and Amore Visa Cashback share a ₱237,000 limit. Gold Mastercard supplementary is tracked under the same shared limit. Due date: every 12th.</span>
+        </div>
+        <button class="button button-primary full-width" type="submit">Save settings</button>
+        <button class="danger-button full-width" id="resetDataButton" type="button">Reset all local data</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Credit account</p>
+      <h2 id="accountModalTitle">Edit account</h2>
+      <p class="modal-subtitle" id="accountModalDescription">These details apply to every linked card.</p>
+      <form id="accountForm">
+        <input id="accountGroup" type="hidden">
+        <label><span>Account name</span><input id="accountName" type="text" required></label>
+        <div class="form-grid">
+          <label><span>Statement day</span><input id="accountStatementDay" type="number" min="1" max="31" required></label>
+          <label><span>Due day</span><input id="accountDueDay" type="number" min="1" max="31" required></label>
+        </div>
+        <label><span>Shared credit limit</span><div class="money-input"><b>₱</b><input id="accountLimit" type="number" min="0" step="0.01" required></div></label>
+        <button class="button button-primary full-width" type="submit">Save account</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="cardModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Wallet</p>
+      <h2 id="cardModalTitle">Add a card</h2>
+      <form id="cardForm">
+        <input id="cardEditId" type="hidden">
+        <div class="form-grid">
+          <label><span>Bank</span><select id="cardBank"><option value="BPI">BPI</option><option value="UnionBank">UnionBank</option><option value="Metrobank">Metrobank</option><option value="RCBC">RCBC</option><option value="Other">Other bank</option></select></label>
+          <label><span>Cardholder</span><select id="cardHolder"><option value="Primary">Primary</option><option value="Supplementary">Supplementary</option></select></label>
+        </div>
+        <label><span>Bank or card photo</span>
+          <span class="image-upload-row">
+            <img id="cardImagePreview" class="image-upload-preview" src="assets/generic-bank.svg" alt="Bank image preview">
+            <span class="image-upload-copy"><strong>Upload an image</strong><small>PNG, JPG, or WebP. Stored only in this browser.</small></span>
+            <input id="cardImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button class="button button-secondary compact-button" id="chooseCardImageButton" type="button">Choose</button>
+            <button class="remove-image-button" id="removeCardImageButton" type="button" hidden>Remove</button>
+          </span>
+        </label>
+        <label><span>Card name</span><input id="cardName" type="text" placeholder="e.g. Rewards Visa Platinum" required></label>
+        <div class="form-grid">
+          <label><span>Statement day</span><input id="cardStatementDay" type="number" min="1" max="31" placeholder="e.g. 22"></label>
+          <label><span>Due day</span><input id="cardDueDay" type="number" min="1" max="31" placeholder="e.g. 12"></label>
+        </div>
+        <div class="form-grid">
+          <label><span>Credit limit</span><div class="money-input"><b>₱</b><input id="cardLimit" type="number" min="0" step="0.01" placeholder="0.00"></div></label>
+          <label><span>Default GF share</span><div class="percent-input"><input id="cardDefaultSplit" type="number" min="0" max="100" step="1" value="0"><b>%</b></div></label>
+        </div>
+        <label><span>Shared limit group</span><input id="cardLimitGroup" type="text" placeholder="Optional, e.g. BPI shared ₱237k"></label>
+        <p class="field-help">Cards with the same shared-limit group are counted together without duplicating the limit.</p>
+        <button class="button button-primary full-width" type="submit">Save card</button>
+        <button class="danger-button full-width" id="deleteCardButton" type="button" hidden>Delete card</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="installmentModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="installmentModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Recurring charge</p>
+      <h2 id="installmentModalTitle">Add installment</h2>
+      <form id="installmentForm">
+        <input id="installmentEditId" type="hidden">
+        <label><span>Purchase</span><input id="installmentName" type="text" placeholder="e.g. MacBook" required></label>
+        <div class="form-grid">
+          <label><span>Card</span><select id="installmentCard" required></select></label>
+          <label><span>First payment date</span><input id="installmentStart" type="date" required></label>
+        </div>
+        <label><span>Term</span><div class="term-input"><input id="installmentTerm" type="number" min="1" max="120" step="1" value="12" required><b>months</b></div></label>
+        <div class="calculator-box">
+          <label><span>Total amount</span><div class="money-input"><b>₱</b><input id="installmentTotal" type="number" min="0" step="0.01" placeholder="0.00"></div></label>
+          <span class="calculator-divider">÷ term =</span>
+          <label><span>Monthly amount</span><div class="money-input"><b>₱</b><input id="installmentMonthly" type="number" min="0" step="0.01" placeholder="0.00"></div></label>
+        </div>
+        <p class="field-help">Enter either total or monthly amount. Editing one automatically recalculates the other.</p>
+        <label><span>GF share for every installment</span><div class="percent-input"><input id="installmentSplit" type="number" min="0" max="100" step="1" value="0"><b>%</b></div></label>
+        <button class="button button-primary full-width" type="submit">Save installment</button>
+        <button class="danger-button full-width" id="deleteInstallmentButton" type="button" hidden>Delete installment</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
